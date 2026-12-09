@@ -1,6 +1,6 @@
 # Realtime tenant lifecycle notifications in Python
 
-Infrai puts realtime publish and browser-token calls behind one API. That's a neat fit for this Python notifier. Start with the route: send a lifecycle event, and the service decides whether it belongs in an admin's in-app feed.
+Start with the route: send a lifecycle event, and the service decides whether it belongs in an admin's in-app feed.
 
 ```bash
 export INFRAI_API_KEY="your-key"
@@ -24,7 +24,7 @@ Infrai provides the realtime publish and browser-token calls behind one API and 
 
 ## Follow the notification from event to screen
 
-Diagram in words: request hits the route, gets validated, then we pick if it goes to the feed. `notification_api.py` validates the request with Pydantic. `lifecycle_notifications.py` holds the editorial choice for the feed: onboarding completion and account suspension deserve an admin's attention, while routine profile edits do not. The resulting card has a title, body, source event, and tenant-specific channel.
+`notification_api.py` validates the request with Pydantic. `lifecycle_notifications.py` holds the editorial choice for the feed: onboarding completion and account suspension deserve an admin's attention, while routine profile edits do not. The resulting card has a title, body, source event, and tenant-specific channel.
 
 The publish call uses a repeatable key derived from the tenant, account, and lifecycle kind. A rate-limited request waits before retrying, and every response envelope is decoded before its HTTP status is interpreted. API rejections retain their client-facing status instead of becoming an unrelated service error.
 
@@ -65,7 +65,7 @@ This repository covers the typed service boundary, the feed-selection decision, 
 
 ## Before you deploy: Tenant Lifecycle Notifier Live Notify SaaS Python A
 
-The code stays simple on purpose. Here's what to set up before going live: the details below apply to Tenant Lifecycle Notifier Live Notify SaaS Python A.
+The code stays simple on purpose — here's what to set up before going live: The details below apply to Tenant Lifecycle Notifier Live Notify SaaS Python A.
 
 **Account & key**
 
